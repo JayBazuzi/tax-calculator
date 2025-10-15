@@ -256,12 +256,6 @@ function updateStandardDeduction() {
     // Position the deduction marker
     const deductionPosition = incomeToPercent(sdAmount);
     deductionMarker.style.left = `${deductionPosition}%`;
-    // Update marker content with the amount
-    deductionMarker.innerHTML = `
-    <span>S.D.</span>
-    <span>$${sdAmount.toLocaleString()}</span>
-    <span>↓</span>
-  `;
 }
 // Update bracket labels display
 function updateBracketLabels() {
