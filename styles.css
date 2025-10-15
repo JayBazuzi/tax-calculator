@@ -109,6 +109,11 @@ header h1 {
 
 .deduction-marker span {
     margin-bottom: 5px;
+    padding: 5px 10px;
+    background-color: #f0f0f0;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #555;
 }
 
 .bars-container {
