@@ -82,8 +82,8 @@ const marginalTaxRatesByYear: TaxData = {
       ],
       "longTermCapitalGains": [
         { "rate": 0.00, "min": 0, "max": 47025 },
-        { "rate": 0.15, "min": 47025, "max": 291850 },
-        { "rate": 0.20, "min": 291850, "max": null },
+        { "rate": 0.15, "min": 47025, "max": 291875 },
+        { "rate": 0.20, "min": 291875, "max": null },
       ],
     },
     "headOfHousehold": {
@@ -152,8 +152,8 @@ const marginalTaxRatesByYear: TaxData = {
       ],
       "longTermCapitalGains": [
         { "rate": 0.00, "min": 0, "max": 48350 },
-        { "rate": 0.15, "min": 48350, "max": 533400 },
-        { "rate": 0.20, "min": 533400, "max": null },
+        { "rate": 0.15, "min": 48350, "max": 300025 },
+        { "rate": 0.20, "min": 300025, "max": null },
       ],
     },
     "headOfHousehold": {
