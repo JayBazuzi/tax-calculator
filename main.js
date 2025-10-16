@@ -226,8 +226,8 @@ const taxData = {
     },
 };
 // State
-let regularIncome = 0;
-let ltcgIncome = 0;
+let regularIncome = 50000;
+let ltcgIncome = 10000;
 let currentFilingStatus;
 let currentYear = "2025";
 // DOM Elements

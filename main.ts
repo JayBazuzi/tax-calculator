@@ -248,8 +248,8 @@ const taxData: TaxData = {
 };
 
 // State
-let regularIncome = 0;
-let ltcgIncome = 0;
+let regularIncome = 50000;
+let ltcgIncome = 10000;
 let currentFilingStatus: FilingStatusData;
 let currentYear = "2025";
 
