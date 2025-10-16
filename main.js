@@ -272,7 +272,7 @@ function updateBracketLabels() {
         const actualIncomePosition = bracket.min + standardDeduction;
         if (actualIncomePosition <= MAX_INCOME) {
             const label = document.createElement('div');
-            label.className = 'bracket-label';
+            label.className = 'bracket-label bracket-label-regular';
             label.textContent = `${(bracket.rate * 100).toFixed(0)}%`;
             const position = incomeToPercent(actualIncomePosition);
             label.style.left = `${position}%`;
@@ -285,7 +285,7 @@ function updateBracketLabels() {
         const actualIncomePosition = bracket.min + standardDeduction;
         if (actualIncomePosition <= MAX_INCOME) {
             const label = document.createElement('div');
-            label.className = 'bracket-label';
+            label.className = 'bracket-label bracket-label-ltcg';
             label.textContent = `${(bracket.rate * 100).toFixed(0)}%`;
             const position = incomeToPercent(actualIncomePosition);
             label.style.left = `${position}%`;

@@ -87,6 +87,16 @@ header h1 {
     white-space: nowrap;
 }
 
+.bracket-label-regular {
+    background-color: #4a90e2;
+    color: white;
+}
+
+.bracket-label-ltcg {
+    background-color: #50c878;
+    color: white;
+}
+
 .income-visualization {
     padding: 20px;
     position: relative;
