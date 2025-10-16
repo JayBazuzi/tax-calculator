@@ -12,8 +12,7 @@ const FILING_STATUS_MAP = {
     'married-separately': 'marriedFilingSeparately',
     'head-of-household': 'headOfHousehold',
 };
-// Embedded tax data (from tax-data.json)
-const taxData = {
+const marginalTaxRatesByYear = {
     "2024": {
         "single": {
             "standardDeduction": 14600,
@@ -248,7 +247,7 @@ const deductionMarker = document.querySelector('.deduction-marker');
 // Load tax data
 function loadTaxData() {
     const filingStatusKey = FILING_STATUS_MAP[filingStatusSelect.value];
-    currentFilingStatus = taxData[currentYear][filingStatusKey];
+    currentFilingStatus = marginalTaxRatesByYear[currentYear][filingStatusKey];
     updateStandardDeduction();
     updateBracketLabels();
 }

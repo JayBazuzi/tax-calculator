@@ -33,8 +33,7 @@ const FILING_STATUS_MAP: { [key: string]: string } = {
   'head-of-household': 'headOfHousehold',
 };
 
-// Embedded tax data (from tax-data.json)
-const taxData: TaxData = {
+const marginalTaxRatesByYear: TaxData = {
   "2024": {
     "single": {
       "standardDeduction": 14600,
@@ -272,7 +271,7 @@ const deductionMarker = document.querySelector('.deduction-marker') as HTMLEleme
 // Load tax data
 function loadTaxData(): void {
   const filingStatusKey = FILING_STATUS_MAP[filingStatusSelect.value];
-  currentFilingStatus = taxData[currentYear][filingStatusKey];
+  currentFilingStatus = marginalTaxRatesByYear[currentYear][filingStatusKey];
   updateStandardDeduction();
   updateBracketLabels();
 }
