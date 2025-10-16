@@ -1,7 +1,10 @@
 "use strict";
 // Retirement Tax Calculator
 // Constants
-const MAX_INCOME = 1000000; // Maximum income for slider ($1M)
+const SCALE_RANGES = [100000, 250000, 500000, 1000000, 2000000, 5000000]; // Predefined scale ranges
+const SCALE_PADDING = 1.2; // Show 20% more than current income
+// Dynamic scale - will be updated based on income
+let MAX_INCOME = 100000; // Current maximum income for scale
 // Mapping from HTML dropdown values to tax data keys
 const FILING_STATUS_MAP = {
     'married-jointly': 'marriedFilingJointly',
@@ -290,6 +293,18 @@ function updateBracketLabels() {
         }
     }
 }
+// Calculate appropriate scale based on current income
+function calculateScale(totalIncome) {
+    const targetScale = totalIncome * SCALE_PADDING;
+    // Find the smallest scale range that fits the target
+    for (const range of SCALE_RANGES) {
+        if (range >= targetScale) {
+            return range;
+        }
+    }
+    // If income exceeds all predefined ranges, use the largest
+    return SCALE_RANGES[SCALE_RANGES.length - 1];
+}
 // Calculate percentage position for income amount
 function incomeToPercent(income) {
     return (income / MAX_INCOME) * 100;
@@ -301,6 +316,14 @@ function percentToIncome(percent) {
 }
 // Update visual display of bars and thumbs
 function updateDisplay() {
+    const totalIncome = regularIncome + ltcgIncome;
+    // Recalculate scale if needed
+    const newScale = calculateScale(totalIncome);
+    if (newScale !== MAX_INCOME) {
+        MAX_INCOME = newScale;
+        updateBracketLabels(); // Redraw bracket labels with new scale
+        updateStandardDeduction(); // Reposition deduction marker with new scale
+    }
     const regularPercent = incomeToPercent(regularIncome);
     const ltcgPercent = incomeToPercent(ltcgIncome);
     // Update regular income bar and thumb
@@ -314,7 +337,6 @@ function updateDisplay() {
     regularIncomeInput.value = regularIncome.toString();
     ltcgInput.value = ltcgIncome.toString();
     // Update total income
-    const totalIncome = regularIncome + ltcgIncome;
     totalIncomeSpan.textContent = `$${totalIncome.toLocaleString()}`;
     // Calculate and display taxes
     calculateTaxes();
